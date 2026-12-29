@@ -1,11 +1,14 @@
 using System;
+using System.Reflection;
 using Sandbox.Game.EntityComponents.Renders;
 using Sandbox.Graphics.GUI;
 using VRage.Plugins;
 using VRage.Utils;
 using VRage.Voxels.Clipmap;
 
-namespace FarPlanetDetail
+[assembly: AssemblyVersion("1.0.1.0")]
+
+namespace UnPixelYourPlanets
 {
     /// <summary>
     /// Keeps distant planet ground from getting too coarse. The game doubles the size of the ground cells with
@@ -37,7 +40,7 @@ namespace FarPlanetDetail
             catch (Exception e)
             {
                 failed = true;                     // never spam or break the game after a game update
-                MyLog.Default.WriteLine("FarPlanetDetail: switched off. " + e);
+                MyLog.Default.WriteLine("UnPixelYourPlanets: switched off. " + e);
             }
         }
 
@@ -76,7 +79,7 @@ namespace FarPlanetDetail
             seen = settings.LodRanges;
             MyVoxelClipmapSettings.SetSettingsForGroup(Group, settings);
             MyRenderComponentVoxelMap.RefreshClipmapSettings();
-            MyLog.Default.WriteLine("FarPlanetDetail: distant ground cells " + cellSize + " m");
+            MyLog.Default.WriteLine("UnPixelYourPlanets: distant ground cells " + cellSize + " m");
         }
 
         /// <summary>Extends the range of the given detail level and all coarser ones; never makes anything coarser.</summary>

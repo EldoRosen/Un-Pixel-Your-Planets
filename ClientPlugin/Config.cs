@@ -3,14 +3,14 @@ using System.IO;
 using VRage.FileSystem;
 using VRage.Utils;
 
-namespace FarPlanetDetail
+namespace UnPixelYourPlanets
 {
     internal static class Config
     {
         public static bool Enabled = true;
         public static int CellSize = 256;          // metres: 512, 256 or 128
 
-        private static string FilePath => Path.Combine(MyFileSystem.UserDataPath, "Storage", "FarPlanetDetail.cfg");
+        private static string FilePath => Path.Combine(MyFileSystem.UserDataPath, "Storage", "UnPixelYourPlanets.cfg");
 
         public static void Load()
         {
@@ -31,7 +31,7 @@ namespace FarPlanetDetail
             }
             catch (Exception e)
             {
-                MyLog.Default.WriteLine("FarPlanetDetail: settings not read. " + e.Message);
+                MyLog.Default.WriteLine("UnPixelYourPlanets: settings not read. " + e.Message);
             }
         }
 
@@ -44,7 +44,7 @@ namespace FarPlanetDetail
             }
             catch (Exception e)
             {
-                MyLog.Default.WriteLine("FarPlanetDetail: settings not saved. " + e.Message);
+                MyLog.Default.WriteLine("UnPixelYourPlanets: settings not saved. " + e.Message);
             }
         }
     }

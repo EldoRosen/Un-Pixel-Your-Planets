@@ -2,7 +2,7 @@ using System.Text;
 using Sandbox.Graphics.GUI;
 using VRageMath;
 
-namespace FarPlanetDetail
+namespace UnPixelYourPlanets
 {
     internal class ConfigScreen : MyGuiScreenBase
     {
@@ -15,7 +15,7 @@ namespace FarPlanetDetail
 
         public override string GetFriendlyName()
         {
-            return "FarPlanetDetailConfig";
+            return "UnPixelYourPlanetsConfig";
         }
 
         public override void RecreateControls(bool constructor)
