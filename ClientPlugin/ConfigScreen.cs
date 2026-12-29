@@ -27,17 +27,19 @@ namespace FarPlanetDetail
             Controls.Add(enabled);
             Controls.Add(new MyGuiControlLabel(new Vector2(-0.2f, 0f), text: "Detail"));
             var size = new MyGuiControlCombobox(new Vector2(0.1f, 0f), new Vector2(0.22f, 0.04f));
-            size.AddItem(0, "256 m (recommended)");
-            size.AddItem(1, "128 m (heavy)");
-            size.SelectItemByKey(Config.Fine ? 1 : 0, false);
+            size.AddItem(512, "512 m (light)", 0);
+            size.AddItem(256, "256 m (recommended)", 1);
+            size.AddItem(128, "128 m (heavy)", 2);
+            size.SelectItemByKey(Config.CellSize, false);
+            size.SetToolTip("With the game's Voxel quality on Low, 512 m is always used.");
             Controls.Add(size);
             Controls.Add(new MyGuiControlButton(new Vector2(0f, 0.11f), text: new StringBuilder("OK"), onButtonClick: _ =>
             {
-                bool fine = size.GetSelectedKey() == 1;
-                if (enabled.IsChecked != Config.Enabled || fine != Config.Fine)
+                int cells = (int)size.GetSelectedKey();
+                if (enabled.IsChecked != Config.Enabled || cells != Config.CellSize)
                 {
                     Config.Enabled = enabled.IsChecked;
-                    Config.Fine = fine;
+                    Config.CellSize = cells;
                     Plugin.ConfigChanged();
                 }
                 CloseScreen();

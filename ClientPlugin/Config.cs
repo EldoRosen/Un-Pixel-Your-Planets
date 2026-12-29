@@ -8,7 +8,7 @@ namespace FarPlanetDetail
     internal static class Config
     {
         public static bool Enabled = true;
-        public static bool Fine;                   // 128 m instead of 256 m
+        public static int CellSize = 256;          // metres: 512, 256 or 128
 
         private static string FilePath => Path.Combine(MyFileSystem.UserDataPath, "Storage", "FarPlanetDetail.cfg");
 
@@ -26,7 +26,7 @@ namespace FarPlanetDetail
                     if (parts[0].Trim() == "Enabled")
                         Enabled = parts[1].Trim() != "false";
                     if (parts[0].Trim() == "CellSize")
-                        Fine = parts[1].Trim() == "128";
+                        CellSize = parts[1].Trim() == "512" ? 512 : parts[1].Trim() == "128" ? 128 : 256;
                 }
             }
             catch (Exception e)
@@ -40,7 +40,7 @@ namespace FarPlanetDetail
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-                File.WriteAllLines(FilePath, new[] { "Enabled=" + (Enabled ? "true" : "false"), "CellSize=" + (Fine ? "128" : "256") });
+                File.WriteAllLines(FilePath, new[] { "Enabled=" + (Enabled ? "true" : "false"), "CellSize=" + CellSize });
             }
             catch (Exception e)
             {

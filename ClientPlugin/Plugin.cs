@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Sandbox.Game.EntityComponents.Renders;
 using Sandbox.Graphics.GUI;
 using VRage.Plugins;
@@ -18,7 +17,7 @@ namespace FarPlanetDetail
         private const string Group = "Planet";
         private const int FarRange = 400000;      // metres: 256 m cells up to here, then doubling as usual
 
-        private static int[] applied;             // the ranges this plugin has set, null = the game's own
+        private static int[] seen;                // the ranges checked last, so nothing is done until they change
         private static MyVoxelClipmapSettings original;
         private static bool failed;
 
@@ -55,27 +54,29 @@ namespace FarPlanetDetail
         private static void Apply()
         {
             var current = MyVoxelClipmapSettings.GetSettings(Group);
-            if (applied == null || current.LodRanges != applied)
-            {
-                // The game (re)sets its own preset at start and whenever the graphics options change.
-                if (!MyVoxelClipmapSettingsPresets.PlanetSettings.Any(p => p.LodRanges == current.LodRanges))
-                    return;
-                original = current;
-                applied = null;
-                if (!Config.Enabled)
-                    return;
+            if (current.LodRanges == seen)
+                return;
+            seen = current.LodRanges;
+            // The game (re)sets its own preset at start and whenever the graphics options change.
+            if (Array.FindIndex(MyVoxelClipmapSettingsPresets.PlanetSettings, p => p.LodRanges == current.LodRanges) < 0)
+                return;
+            original = current;
+            if (Config.Enabled)
                 Set();
-            }
         }
 
         private static void Set()
         {
             var settings = original;
-            settings.LodRanges = Refine(original.LodRanges, Config.Fine ? 7 : 8);
-            applied = settings.LodRanges;
+            int cellSize = Config.CellSize;
+            // On Low the game splits the ground into 16-cell blocks, so fine cells mean far too many blocks.
+            if (original.CellSizeLg2 < 5 && cellSize < 512)
+                cellSize = 512;
+            settings.LodRanges = Refine(original.LodRanges, Level(cellSize));
+            seen = settings.LodRanges;
             MyVoxelClipmapSettings.SetSettingsForGroup(Group, settings);
             MyRenderComponentVoxelMap.RefreshClipmapSettings();
-            MyLog.Default.WriteLine("FarPlanetDetail: distant ground cells " + (Config.Fine ? 128 : 256) + " m");
+            MyLog.Default.WriteLine("FarPlanetDetail: distant ground cells " + cellSize + " m");
         }
 
         /// <summary>Extends the range of the given detail level and all coarser ones; never makes anything coarser.</summary>
@@ -90,6 +91,11 @@ namespace FarPlanetDetail
             return result;
         }
 
+        private static int Level(int cellSize)
+        {
+            return cellSize == 512 ? 9 : cellSize == 128 ? 7 : 8;
+        }
+
         internal static void ConfigChanged()
         {
             Config.Save();
@@ -101,7 +107,7 @@ namespace FarPlanetDetail
                 return;
             }
             MyVoxelClipmapSettings.SetSettingsForGroup(Group, original);
-            applied = null;
+            seen = original.LodRanges;
             MyRenderComponentVoxelMap.RefreshClipmapSettings();
         }
     }
