@@ -20,6 +20,6 @@
   <SourceDirectories>
     <Directory>ClientPlugin</Directory>
   </SourceDirectories>
-  <Runtimes>CLR</Runtimes>
+  <Runtimes>CLR, CoreCLR</Runtimes>
   <Commit>b0559905eb72096bd41066cbe436bcf9f7f5b3b1</Commit>
 </PluginData>
