@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <!-- Never change the Id -->
+  <Id>e48ffffd-cf93-42a7-90a7-cfda2d062802</Id>
+  <RepoId>EldoRosen/Un-Pixel-Your-Planets</RepoId>
+  <FriendlyName>Un-Pixel Your Planets</FriendlyName>
+  <Author>EldoRosen</Author>
+  <Tooltip>Sharp planets from space, without Extreme voxel quality.</Tooltip>
+  <Description>
+    Planets look like big blurry pixels from space because the game makes their ground cells larger with distance: up to 1 km wide and more on High. This plugin keeps them at 256 m up to 400 km away, so you see the real craters, canyons, lakes and dunes.
+
+    The ground near you keeps your own Voxel quality setting, so it is much lighter than setting Voxel quality to Extreme. It works on all planets, vanilla and modded, and only changes the picture on your PC. Nothing is needed on the server.
+
+    Settings: switch it on or off and choose 256 m (recommended) or 128 m (heavy).
+
+    Expect fewer FPS when looking at a planet from space (about 25% less in our test) and a short stutter while the finer ground loads.
+
+    Pictures and bug reports: https://github.com/EldoRosen/Un-Pixel-Your-Planets
+  </Description>
+  <SourceDirectories>
+    <Directory>ClientPlugin</Directory>
+  </SourceDirectories>
+  <Runtimes>CLR</Runtimes>
+  <Commit>0000000000000000000000000000000000000000</Commit>
+</PluginData>
