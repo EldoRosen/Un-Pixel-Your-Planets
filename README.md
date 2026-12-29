@@ -55,7 +55,7 @@ The game can stutter for some seconds while the finer ground loads.
 
 ## Install
 
-In Pulsar's plugin list, search for **Un-Pixel Your Planets** and enable it. It runs on Pulsar Legacy (.NET Framework); Interim is not tested yet.
+In Pulsar's plugin list, search for **Un-Pixel Your Planets** and enable it. It runs on Pulsar Legacy (.NET Framework) and Interim (.NET 10).
 
 ## Bugs
 
